@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sathish's Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #2a0b4d, #140526);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            /* FIX: Removed overflow: hidden; to allow scrolling */
+        }
+
+        /* Star and Gear Animations only */
+        .space-animations {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: transparent;
+        }
+        
+        /* Stars */
+        .star-field {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            box-shadow: 
+                -100px 50px 1px 1px rgba(255, 255, 255, 0.8),
+                -50px 200px 2px 2px rgba(255, 255, 255, 0.6),
+                100px 50px 1px 1px rgba(255, 255, 255, 0.7),
+                200px 200px 1.5px 1.5px rgba(255, 255, 255, 0.5),
+                300px 300px 1px 1px rgba(255, 255, 255, 0.4),
+                400px 500px 2px 2px rgba(255, 255, 255, 0.9),
+                500px 400px 1.5px 1.5px rgba(255, 255, 255, 0.8),
+                600px 600px 1px 1px rgba(255, 255, 255, 0.7),
+                700px 250px 2px 2px rgba(255, 255, 255, 0.6),
+                800px 700px 1.5px 1.5px rgba(255, 255, 255, 0.5),
+                900px 500px 1px 1px rgba(255, 255, 255, 0.8),
+                1000px 700px 2px 2px rgba(255, 255, 255, 0.6),
+                1100px 900px 1.5px 1.5px rgba(255, 255, 255, 0.7),
+                1200px 100px 1px 1px rgba(255, 255, 255, 0.4),
+                1300px 300px 2px 2px rgba(255, 255, 255, 0.9),
+                1400px 500px 1.5px 1.5px rgba(255, 255, 255, 0.8),
+                1500px 800px 1px 1px rgba(255, 255, 255, 0.7),
+                1600px 200px 2px 2px rgba(255, 255, 255, 0.6),
+                1700px 400px 1.5px 1.5px rgba(255, 255, 255, 0.5);
+            animation: star-twinkle 15s infinite alternate;
+        }
+
+        /* Computer Science Animations */
+        .gear-icon {
+            position: absolute;
+            bottom: 5%;
+            right: 5%;
+            font-size: 3rem;
+            color: #ff00ff;
+            animation: gear-spin 15s linear infinite;
+        }
+
+        /* Keyframes for animations */
+        @keyframes star-twinkle {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes gear-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 5%;
+            flex-wrap: wrap; /* Allows header items to wrap on smaller screens */
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo-text {
+            position: relative;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo-text::after {
+            content: '.';
+            color: #ff00ff;
+        }
+        
+        .logo-orb {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #b187e8, #6d339b);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(177, 135, 232, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-link {
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ff00ff;
+        }
+
+        /* New container to center and align the main content */
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .main-content, .service-section, .skill-section, .portfolio-section, .contact-section, .about-section {
+            flex: 1;
+            display: none; /* All sections are hidden by default */
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            padding: 0 1rem;
+            text-align: center;
+            align-items: center;
+            animation: fadeIn 0.8s ease-out;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* Card styles for all sections */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        .card h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: #ff00ff;
+            border-radius: 5px;
+        }
+        .card p {
+            line-height: 1.6;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .main-content h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .main-content p.description {
+            font-size: 1.1rem;
+            max-width: 500px;
+            line-height: 1.6;
+            margin: 0 auto 2rem auto;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        /* New CSS for the Download CV button container in the About section */
+        .download-cv-btn {
+            margin: 2rem 0;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #00bcd4;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.9;
+        }
+        
+        .social-icons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            color: white;
+            transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #00bcd4;
+            background-color: #00bcd4;
+        }
+
+        /* Contact Section Styles */
+        .contact-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            opacity: 0;
+            animation: slideInFromLeft 0.8s ease-out forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 1rem;
+        }
+        .contact-item:nth-child(2) { animation-delay: 0.2s; }
+        .contact-item:nth-child(3) { animation-delay: 0.4s; }
+        .contact-item:nth-child(4) { animation-delay: 0.6s; }
+        .contact-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 40px rgba(0, 188, 212, 0.3);
+        }
+        .contact-item p {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+        .contact-item a {
+            color: #00bcd4;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .contact-item a:hover {
+            color: #ff00ff;
+        }
+
+        /* Service and Skill Grid */
+        .service-grid, .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+        .service-card, .skill-card, .portfolio-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover, .skill-card:hover, .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 40px rgba(0, 188, 212, 0.3);
+        }
+        .service-card i, .skill-card i {
+            font-size: 3rem;
+            color: #ff00ff;
+            margin-bottom: 1rem;
+        }
+        .service-card h3, .skill-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .service-card p, .skill-card p {
+            font-size: 1rem;
+            color: #ccc;
+        }
+        .portfolio-card img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        .portfolio-card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .portfolio-card a {
+            color: #00bcd4;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Media queries for full responsiveness on small devices */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem; /* Reduced gap for smaller screens */
+                padding: 1.5rem 5%;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem; /* Reduced gap between links */
+            }
+            .main-content h1 {
+                font-size: 2.5rem; /* Reduced font size for mobile */
+            }
+            .main-content p.description {
+                font-size: 1rem; /* Reduced font size for mobile */
+            }
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .about-section, .service-section, .skill-section, .portfolio-section, .contact-section {
+                padding: 1rem 5%; /* Adjusted padding for sections */
+                margin-top: 1rem;
+            }
+            .contact-item {
+                /* Resetting animation delay for a better flow on mobile */
+                animation-delay: 0s !important;
+                animation: fadeIn 0.8s ease-out forwards;
+            }
+            .card {
+                padding: 1.5rem; /* Adjusted card padding */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="space-animations">
+        <div class="star-field"></div>
+        <!-- Removed complex animations to improve performance -->
+        <i class="fas fa-cog gear-icon"></i>
+    </div>
+    
+    <header>
+        <div class="logo">
+            <div class="logo-orb"></div>
+            <div class="logo-text">Sathish</div>
+        </div>
+        <nav>
+            <div class="nav-links">
+                <a href="#" class="nav-link" id="homeLink">Home</a>
+                <a href="#" class="nav-link" id="aboutLink">About</a>
+                <a href="#" class="nav-link" id="serviceLink">Service</a>
+                <a href="#" class="nav-link" id="skillLink">Skill</a>
+                <a href="#" class="nav-link" id="portfolioLink">Portfolio</a>
+                <a href="#" class="nav-link" id="contactLink">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <main id="mainSection" class="main-content">
+            <h1>Hi! I'm Sathish,</h1>
+            <p class="description">Motivated computer science student with a strong interest in software development and UI/UX design. Skilled in C, Java, and modern web technologies.</p>
+            <div class="buttons">
+                <a href="#" class="btn btn-primary">Download CV</a>
+                <button id="hireMeBtn" class="btn btn-secondary">Hire Me Now!</button>
+            </div>
+        </main>
+
+        <section id="aboutSection" class="about-section">
+            <div class="card">
+                <h2>WHAT I DO</h2>
+                <p>DEVELOP APPS, GAMES AND WEB PROJECTS THAT COMBINE FUNCTIONALITY WITH SIMPLICITY. WORK ON AI, MACHINE LEARNING, AND INNOVATIVE PROBLEM-SOLVING PROJECTS. CONSTANTLY LEARN AND SHARE KNOWLEDGE THROUGH HANDS-ON PRACTICE.</p>
+            </div>
+
+            <!-- The Download CV button is now placed between the two About cards -->
+            <div class="buttons download-cv-btn">
+                <a href="#" class="btn btn-primary">Download CV</a>
+            </div>
+
+            <div class="card">
+                <h2>HI I'M SATHISH,</h2>
+                <p>I'M PASSIONATE ABOUT TECHNOLOGY, CREATIVITY AND PROBLEM-SOLVING. MY JOURNEY STARTED WITH A CURIOSITY TO UNDERSTAND HOW THINGS WORK, WHICH NATURALLY GREW INTO LEARNING PROGRAMMING, BUILDING PROJECTS AND EXPLORING REAL-WORLD APPLICATIONS OF TECH.</p>
+            </div>
+        </section>
+
+        <section id="serviceSection" class="service-section">
+            <div class="card">
+                <h2>MY SERVICES</h2>
+                <p>I offer a range of services from web development to application design. Here are some of the areas I specialize in:</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Web Development</h3>
+                    <p>Building responsive and dynamic websites using modern technologies like HTML, CSS, and JavaScript.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>App Development</h3>
+                    <p>Creating cross-platform mobile applications with clean UI/UX and robust functionality.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI & Machine Learning</h3>
+                    <p>Developing intelligent systems and models for data analysis and automation.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-gamepad"></i>
+                    <h3>Game Development</h3>
+                    <p>Designing and coding interactive games for various platforms with engaging experiences.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skillSection" class="skill-section">
+            <div class="card">
+                <h2>MY SKILLS</h2>
+                <p>With a strong foundation in computer science, I have developed expertise in the following areas:</p>
+            </div>
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <i class="fab fa-js-square"></i>
+                    <h3>JavaScript</h3>
+                    <p>Proficient in building interactive web applications and handling client-side logic.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5 & CSS3</h3>
+                    <p>Expertise in creating structured and well-styled web pages with modern layouts.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-code"></i>
+                    <h3>C & Java</h3>
+                    <p>Solid understanding of foundational programming concepts and data structures in C and Java.</p>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Database Management</h3>
+                    <p>Experience with relational and NoSQL databases for data storage and retrieval.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolioSection" class="portfolio-section">
+            <div class="card">
+                <h2>MY PORTFOLIO</h2>
+                <p>Here are some of my recent projects. You can click on them to learn more.</p>
+            </div>
+            <div class="service-grid">
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/400x300/2a0b4d/FFFFFF?text=Project+1+Image" alt="Project 1">
+                    <h3>Project Title 1</h3>
+                    <p>A brief description of my project.</p>
+                    <a href="#">View Project</a>
+                </div>
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/400x300/140526/FFFFFF?text=Project+2+Image" alt="Project 2">
+                    <h3>Project Title 2</h3>
+                    <p>A brief description of my project.</p>
+                    <a href="#">View Project</a>
+                </div>
+                <div class="portfolio-card">
+                    <img src="https://placehold.co/400x300/ff00ff/FFFFFF?text=Project+3+Image" alt="Project 3">
+                    <h3>Project Title 3</h3>
+                    <p>A brief description of my project.</p>
+                    <a href="#">View Project</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contactSection" class="contact-section">
+            <h2>CONTACT ME</h2>
+            <div class="contact-item">
+                <p>Email: <a href="mailto:karthi99412@gmail.com">karthi99412@gmail.com</a></p>
+            </div>
+            <div class="contact-item">
+                <p>LinkedIn: <a href="https://www.linkedin.com/in/sathish-s-458304309">sathish-s-458304309</a></p>
+            </div>
+            <div class="contact-item">
+                <p>Instagram: <a href="https://www.instagram.com/itzz._.sathish">itzz._.sathish</a></p>
+            </div>
+            <div class="contact-item">
+                <p>Facebook: <a href="https://www.facebook.com/share/1BAbr1WQ5J/">Sathish's Profile</a></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = {
+            'homeLink': document.getElementById('mainSection'),
+            'aboutLink': document.getElementById('aboutSection'),
+            'serviceLink': document.getElementById('serviceSection'),
+            'skillLink': document.getElementById('skillSection'),
+            'portfolioLink': document.getElementById('portfolioSection'),
+            'contactLink': document.getElementById('contactSection'),
+        };
+        const hireMeBtn = document.getElementById('hireMeBtn');
+
+        function showSection(sectionId) {
+            // Hide all sections
+            for (const key in sections) {
+                if (sections.hasOwnProperty(key)) {
+                    sections[key].style.display = 'none';
+                }
+            }
+            // Show the requested section
+            if (sections[sectionId]) {
+                sections[sectionId].style.display = 'flex';
+            }
+        }
+
+        // Add click event listeners to all navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showSection(link.id);
+            });
+        });
+
+        // Add functionality to the "Hire Me Now!" button
+        hireMeBtn.addEventListener('click', () => {
+            showSection('aboutLink');
+        });
+
+        // Initially show the home section
+        showSection('homeLink');
+    </script>
+</body>
+</html>
